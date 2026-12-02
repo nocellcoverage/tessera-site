@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessera — Setup</title>
+<meta name="description" content="Tessera is an open source wearable pendant designed to hold your data. Set up your pendant here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#e9e5dc; --ink-dim:#8d8a82; --bg:#000000; --rule:#2a2a26; --blue:#2742e8;
+    --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+    --track:.10em;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{color-scheme:dark}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif);
+       -webkit-font-smoothing:antialiased;line-height:1.45}
+  .page{max-width:430px;margin:0 auto;padding:0 20px 56px;min-height:100vh;position:relative;z-index:1}
+  header{padding:26px 0 0}
+  .topbar{border-top:4px solid var(--ink);padding-top:18px}
+  h1.mark{font-weight:400;font-size:27px;letter-spacing:.02em;line-height:1.05}
+  .headrule{border-bottom:1px solid var(--rule);margin-top:18px}
+  .hero{display:block;width:100%;height:330px;object-fit:cover;margin:14px 0}
+  .herorule{border-bottom:1px solid var(--rule)}
+  .label{display:flex;justify-content:space-between;align-items:baseline;
+         padding:12px 0;border-bottom:1px solid var(--rule);
+         font-size:10.5px;letter-spacing:var(--track);color:var(--ink-dim)}
+  .label .num{color:var(--ink)}
+  .dot{color:var(--blue);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  section{padding:8px 0 28px}
+  h2{font-weight:400;font-size:28px;line-height:1.1;margin:22px 0 14px}
+  h2 em{font-style:italic;font-weight:400}
+  p{font-size:16px;margin:0 0 12px}
+  p.dim{color:var(--ink-dim)}
+  .small{font-size:10.5px;letter-spacing:var(--track);color:var(--ink-dim);line-height:1.5}
+  /* ruled list (what a tessera can hold) */
+  .holdlabel{font-size:10.5px;letter-spacing:var(--track);color:var(--ink-dim);
+             padding:16px 0 12px}
+  ul.ruled{list-style:none;border-top:1px solid var(--rule)}
+  ul.ruled li{font-size:16.5px;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .holdnote{font-style:italic;color:var(--ink-dim);font-size:12px;line-height:1.5;
+            padding:14px 0 0}
+  /* write form */
+  .fieldwrap{margin:18px 0 0}
+  input[type=url]{width:100%;background:#f2efe8;color:#111;border:none;border-radius:2px;
+        padding:16px 14px;font-family:var(--serif);font-size:16.5px;font-style:italic}
+  input[type=url]::placeholder{color:#777;font-style:italic}
+  button.cast{width:100%;margin-top:12px;background:transparent;color:var(--ink);
+        border:1px solid var(--ink);padding:15px 16px;font-family:var(--serif);
+        font-size:12px;letter-spacing:var(--track);cursor:pointer;
+        display:flex;justify-content:space-between;align-items:center}
+  button.cast:active{background:var(--ink);color:var(--bg)}
+  button.cast[disabled]{opacity:.4}
+  #status{min-height:22px;margin-top:12px;font-size:11px;letter-spacing:var(--track);color:var(--ink-dim);text-transform:uppercase}
+  #status.ok{color:#9fd49f}
+  #status.err{color:#d49f9f}
+  ol.steps{counter-reset:s;list-style:none;margin:14px 0 6px}
+  ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--rule);font-size:16px}
+  ol.steps li:last-child{border-bottom:1px solid var(--rule)}
+  ol.steps li:before{content:counter(s,upper-roman);position:absolute;left:2px;top:12px;
+        font-size:11px;letter-spacing:var(--track);color:var(--ink-dim)}
+  a{color:var(--ink);text-decoration-color:var(--ink-dim);text-underline-offset:3px}
+  .star{display:block;margin:26px auto 2px;width:54px;opacity:.9}
+  footer{border-top:1px solid var(--rule);margin-top:26px}
+  .meta{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule);
+        font-size:10.5px;letter-spacing:var(--track);color:var(--ink-dim)}
+  .meta span:last-child{color:var(--ink)}
+  .love{padding:22px 0 6px}
+  .love .small{display:block;margin-bottom:12px}
+  .love img{display:block;width:100%;height:auto}
+  .hide{display:none}
+  #dust{position:fixed;inset:0;z-index:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="page">
+
+  <header>
+    <div class="topbar"></div>
+    <h1 class="mark">TESSERA</h1>
+    <div class="headrule"></div>
+  </header>
+
+  <img class="hero" src="hero.png" alt="" onerror="this.style.display='none'">
+  <div class="herorule"></div>
+
+  <div class="label"><span class="num">I&nbsp;&nbsp;&nbsp;<span style="letter-spacing:var(--track)">ABOUT THIS OBJECT</span></span><span><span class="dot">&#9679;</span>&nbsp;2.0</span></div>
+
+  <section>
+    <h2>A vessel for <em>memory,</em><br>worn close to the body.</h2>
+    <p>Tessera is an open source wearable pendant designed to hold your data. Inspired by the traditional locket, which was created to carry personal objects close to the body, the piece treats data as something similar.</p>
+    <p class="dim">The name refers to the ancient Roman <em>tessera</em> &mdash; a small physical token used for identification and exchange between people.</p>
+
+    <div class="holdlabel">WHAT A TESSERA CAN HOLD</div>
+    <ul class="ruled">
+      <li>A song, a film, a letter</li>
+      <li>A website</li>
+      <li>A message for whoever taps it</li>
+    </ul>
+    <div class="holdnote">Contents can be kept private, exchanged, or passed on &mdash; rewritten as many times as you like.</div>
+  </section>
+
+  <div class="label"><span class="num">II&nbsp;&nbsp;&nbsp;<span style="letter-spacing:var(--track)">WRITE YOUR LINK</span></span><span id="platformTag"><span class="dot">&#9679;</span>&nbsp;ANDROID ONLY</span></div>
+  <section>
+    <div id="webnfc">
+      <h2>Cast a link <em>into</em> the pendant.</h2>
+      <p class="dim">Paste any link below, then hold your pendant flat against the upper back of your phone until it confirms.</p>
+      <div class="fieldwrap">
+        <input id="url" type="url" placeholder="https:// your link&hellip;" autocomplete="off" spellcheck="false">
+        <button class="cast" id="writeBtn"><span>WRITE TO PENDANT</span><span>&darr;</span></button>
+        <div id="status"></div>
+      </div>
+      <p class="small" style="margin-top:14px">NFC MUST BE ON &middot; KEEP THE PENDANT STILL UNTIL CONFIRMED</p>
+    </div>
+
+    <div id="fallback">
+      <h2>Writing from an <em>iPhone.</em></h2>
+      <p class="dim">Apple doesn&rsquo;t let browsers write NFC, so this one-time step uses a free app. After it&rsquo;s written, anyone can read your pendant with a tap &mdash; no app needed.</p>
+      <ol class="steps">
+        <li>Install <a href="https://apps.apple.com/app/nfc-tools/id1252962749" rel="noopener">NFC&nbsp;Tools</a> (free) from the App&nbsp;Store.</li>
+        <li>Open it &rarr; <em>Write</em> &rarr; <em>Add a record</em> &rarr; <em>URL</em>.</li>
+        <li>Paste your link, then tap <em>Write</em>.</li>
+        <li>Hold the pendant flat against the top edge of your phone until it confirms.</li>
+      </ol>
+      <p class="small" style="margin-top:14px">SKIP &ldquo;LOCK&rdquo; UNLESS YOU WANT IT PERMANENT &mdash; LOCKED TAGS CAN NEVER BE REWRITTEN</p>
+    </div>
+  </section>
+
+  <div class="label"><span class="num">III&nbsp;&nbsp;&nbsp;<span style="letter-spacing:var(--track)">READING &amp; PASSING ON</span></span><span>NO APP NEEDED</span></div>
+  <section>
+    <p>To read a Tessera, hold it to the top of any modern phone. The link rises to the surface on its own.</p>
+    <p class="dim">Rewrite it when the moment changes. Trade it. Hand it down. The network has no infrastructure but the people wearing them.</p>
+    <svg class="star" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="#e9e5dc">
+        <polygon points="50,2 52.4,47.6 50,50 47.6,47.6"/>
+        <polygon points="50,98 52.4,52.4 50,50 47.6,52.4"/>
+        <polygon points="2,50 47.6,47.6 50,50 47.6,52.4"/>
+        <polygon points="98,50 52.4,47.6 50,50 52.4,52.4"/>
+        <polygon points="18,18 48,46 50,50 46,48" opacity=".7"/>
+        <polygon points="82,82 52,54 50,50 54,52" opacity=".7"/>
+        <polygon points="82,18 54,48 50,50 52,54" opacity=".7"/>
+        <polygon points="18,82 48,52 50,50 46,48" opacity=".7"/>
+      </g>
+    </svg>
+    <p class="small" style="text-align:center;margin-top:10px">THE PENDANT CAN BE REPRODUCED, MODIFIED, AND SHARED</p>
+  </section>
+
+  <footer>
+    <div class="meta"><span>PROJECT</span><span>TESSERA</span></div>
+    <div class="meta"><span>LICENSE</span><span>CC0 &mdash; PUBLIC DOMAIN</span></div>
+    <div class="meta"><span>FILES</span><span><a href="https://github.com/" id="repoLink">SOURCE&nbsp;+&nbsp;STLS</a></span></div>
+    <div class="meta"><span>DATE</span><span>XII&nbsp;MMXXVI</span></div>
+    <div class="love">
+      <span class="small">WITH LOVE,</span>
+      <img src="logo.svg" alt="NOCELLCOVERAGE" style="display:block;width:100%;height:auto" onerror="this.style.display='none'">
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  var hasNFC='NDEFReader' in window;
+  var btn=document.getElementById('writeBtn'),inp=document.getElementById('url'),st=document.getElementById('status');
+  function say(t,cls){st.textContent=t;st.className=cls||'';}
+  btn.addEventListener('click',async function(){
+    if(!hasNFC){ say('THIS BROWSER CAN’T WRITE NFC — OPEN THIS PAGE IN CHROME ON ANDROID','err'); return; }
+    var v=(inp.value||'').trim();
+    if(v && !/^[a-z]+:\/\//i.test(v)) v='https://'+v;
+    try{ new URL(v); }catch(e){ say('ENTER A VALID LINK FIRST','err'); return; }
+    btn.disabled=true; say('HOLD THE PENDANT TO THE BACK OF YOUR PHONE…');
+    try{
+      var ndef=new NDEFReader();
+      await ndef.write({records:[{recordType:'url',data:v}]});
+      say('WRITTEN — TAP TO TEST IT','ok');
+    }catch(e){
+      say(e&&e.name==='NotAllowedError'?'PERMISSION DECLINED — TRY AGAIN':'NOT CAUGHT — HOLD CLOSER AND RETRY','err');
+    }finally{ btn.disabled=false; }
+  });
+})();
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv=document.getElementById('dust'),cx=cv.getContext('2d'),W,H,dpr,ps=[];
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+  size(); addEventListener('resize',size);
+  var N=Math.min(140,Math.max(70,Math.round(innerWidth*innerHeight/11000)));
+  for(var i=0;i<N;i++) ps.push(spawn(true));
+  function spawn(any){return{
+    x:Math.random()*W, y:any?Math.random()*H:H+4,
+    r:.5+Math.random()*1.3,
+    vy:-(.03+Math.random()*.09), vx:(Math.random()-.5)*.05,
+    ph:Math.random()*6.283, tw:.5+Math.random()*1.2,
+    a:.16+Math.random()*.26};}
+  var t=0;
+  (function tick(){
+    t+=.016; cx.clearRect(0,0,W,H);
+    for(var i=0;i<ps.length;i++){var p=ps[i];
+      p.x+=p.vx+Math.sin(t*p.tw+p.ph)*.04; p.y+=p.vy;
+      if(p.y<-4||p.x<-4||p.x>W+4) ps[i]=p=spawn(false);
+      var tw=.6+.4*Math.sin(t*p.tw+p.ph);
+      cx.globalAlpha=p.a*tw;
+      cx.fillStyle='#e9e5dc';
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();}
+    cx.globalAlpha=1;
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
