@@ -86,7 +86,7 @@
     <div class="headrule"></div>
   </header>
 
-  <img class="hero" src="hero.png" alt="" onerror="this.style.display='none'">
+  <img class="hero" src="hero.png" alt="">
   <div class="herorule"></div>
 
   <div class="label"><span class="num">I&nbsp;&nbsp;&nbsp;<span style="letter-spacing:var(--track)">ABOUT THIS OBJECT</span></span><span><span class="dot">&#9679;</span>&nbsp;2.0</span></div>
@@ -106,6 +106,7 @@
   </section>
 
   <div class="label"><span class="num">II&nbsp;&nbsp;&nbsp;<span style="letter-spacing:var(--track)">WRITE YOUR LINK</span></span><span id="platformTag"><span class="dot">&#9679;</span>&nbsp;ANDROID ONLY</span></div>
+
   <section>
     <div id="webnfc">
       <h2>Cast a link <em>into</em> the pendant.</h2>
@@ -132,6 +133,7 @@
   </section>
 
   <div class="label"><span class="num">III&nbsp;&nbsp;&nbsp;<span style="letter-spacing:var(--track)">READING &amp; PASSING ON</span></span><span>NO APP NEEDED</span></div>
+
   <section>
     <p>To read a Tessera, hold it to the top of any modern phone. The link rises to the surface on its own.</p>
     <p class="dim">Rewrite it when the moment changes. Trade it. Hand it down. The network has no infrastructure but the people wearing them.</p>
@@ -157,17 +159,18 @@
     <div class="meta"><span>DATE</span><span>XII&nbsp;MMXXVI</span></div>
     <div class="love">
       <span class="small">WITH LOVE,</span>
-      <img src="logo.svg" alt="NOCELLCOVERAGE" style="display:block;width:100%;height:auto" onerror="this.style.display='none'">
+      <img src="logo.svg" alt="NOCELLCOVERAGE" style="display:block;width:100%;height:auto">
     </div>
   </footer>
 </div>
+
 <script>
 (function(){
   var hasNFC='NDEFReader' in window;
   var btn=document.getElementById('writeBtn'),inp=document.getElementById('url'),st=document.getElementById('status');
   function say(t,cls){st.textContent=t;st.className=cls||'';}
   btn.addEventListener('click',async function(){
-    if(!hasNFC){ say('THIS BROWSER CAN’T WRITE NFC — OPEN THIS PAGE IN CHROME ON ANDROID','err'); return; }
+    if(!hasNFC){ say('THIS BROWSER CAN\u2019T WRITE NFC \u2014 OPEN THIS PAGE IN CHROME ON ANDROID','err'); return; }
     var v=(inp.value||'').trim();
     if(v && !/^[a-z]+:\/\//i.test(v)) v='https://'+v;
     try{ new URL(v); }catch(e){ say('ENTER A VALID LINK FIRST','err'); return; }
